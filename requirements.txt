@@ -1,0 +1,7 @@
+tensorflow==2.15.0
+numpy>=1.23
+matplotlib>=3.6
+pandas>=1.5
+scikit-learn>=1.3
+xgboost>=1.7
+shap>=0.43

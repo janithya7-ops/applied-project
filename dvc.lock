@@ -1,0 +1,48 @@
+schema: '2.0'
+stages:
+  prepare_retraining_data:
+    cmd: python Pipeline/prepare_retraining_data.py --historical "Tetuan City 
+      power consumption.csv" --incoming "data/new_data.csv" --output 
+      "combined_retraining_data.csv"
+    deps:
+    - path: Pipeline/prepare_retraining_data.py
+      hash: md5
+      md5: b434c59b8a88496163c81c363e407d4f
+      size: 2025
+    - path: Tetuan City power consumption.csv
+      hash: md5
+      md5: 03d1833b9c7b4fb5f218a67bcb5ed299
+      size: 4222390
+    - path: data/new_data.csv
+      hash: md5
+      md5: a7f0a015616c7d82021645f03df095a2
+      size: 41420
+    outs:
+    - path: combined_retraining_data.csv
+      hash: md5
+      md5: a69d864103301836759b0d71ca28882b
+      size: 4290201
+  retrain_and_monitor:
+    cmd: python Pipeline/main.py --zone 1 --data_path 
+      "combined_retraining_data.csv" --holidays_path "global_holidays.csv" 
+      --output_dir "outputs" --psi_threshold 0.20
+    deps:
+    - path: Pipeline
+      hash: md5
+      md5: b65b731ff576c305dce12acd6bbd7179.dir
+      size: 7281180
+      nfiles: 29
+    - path: combined_retraining_data.csv
+      hash: md5
+      md5: a69d864103301836759b0d71ca28882b
+      size: 4290201
+    - path: global_holidays.csv
+      hash: md5
+      md5: 993afe0d9d10c4c00e66804f31bd3ad0
+      size: 2550319
+    outs:
+    - path: outputs
+      hash: md5
+      md5: 5ab868e850a727228c6d6dc6de4edec6.dir
+      size: 412825
+      nfiles: 7

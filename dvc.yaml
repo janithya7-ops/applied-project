@@ -1,0 +1,18 @@
+stages:
+  prepare_retraining_data:
+    cmd: python Pipeline/prepare_retraining_data.py --historical "Tetuan City power consumption.csv" --incoming "data/new_data.csv" --output "combined_retraining_data.csv"
+    deps:
+      - Pipeline/prepare_retraining_data.py
+      - Tetuan City power consumption.csv
+      - data/new_data.csv
+    outs:
+      - combined_retraining_data.csv
+
+  retrain_and_monitor:
+    cmd: python Pipeline/main.py --zone 1 --data_path "combined_retraining_data.csv" --holidays_path "global_holidays.csv" --output_dir "outputs" --psi_threshold 0.20
+    deps:
+      - Pipeline
+      - combined_retraining_data.csv
+      - global_holidays.csv
+    outs:
+      - outputs

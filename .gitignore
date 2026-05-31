@@ -1,0 +1,20 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+Pipeline/tsvenv/
+Pipeline/**/venv/
+Pipeline/**/.venv/
+
+# Python cache/build
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+/outputs
+/combined_retraining_data.csv
